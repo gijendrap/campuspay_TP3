@@ -11,7 +11,7 @@ In this lab, your team of 3 engineers will build and test a student digital wall
 |---|---|---|
 | Student A | **Gijendra Pugalenthi** | Cycle 1 tests (RED) · Cycle 3 `PaymentService` (GREEN) |
 | Student B | **Chibueze Nwajiuba** | Cycle 1 `Wallet` (GREEN) · Cycle 2 tests + fixtures (RED) |
-| Student C | **Adam Shabir** | Cycle 2 `WalletRepository` (GREEN) · Cycle 3 mocked service tests (RED) |
+| Student C | **Adam Sabir** | Cycle 2 `WalletRepository` (GREEN) · Cycle 3 mocked service tests (RED) |
 
 ## ✅ Results
 
