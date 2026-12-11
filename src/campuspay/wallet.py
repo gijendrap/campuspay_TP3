@@ -1,11 +1,11 @@
 """Wallet data models and student discount logic."""
 
 from dataclasses import dataclass
-from typing import Literal
 
 from campuspay.exceptions import InvalidProfileError, NegativeBalanceError
 
 VALID_PROFILES = ("standard", "boursier")
+BOURSIER_DISCOUNT_RATE = 0.20
 
 
 @dataclass
@@ -26,10 +26,14 @@ class Wallet:
     profile: str = "standard"
 
     def __post_init__(self) -> None:
-        # TODO [Student B - Cycle 1]: Implement validation checks!
-        # 1. If balance_cents < 0 -> raise NegativeBalanceError
-        # 2. If profile not in VALID_PROFILES -> raise InvalidProfileError
-        raise NotImplementedError("Student B: implement __post_init__ validation in Cycle 1!")
+        if self.balance_cents < 0:
+            raise NegativeBalanceError(
+                f"Balance cannot be negative: {self.balance_cents}"
+            )
+        if self.profile not in VALID_PROFILES:
+            raise InvalidProfileError(
+                f"Unknown profile '{self.profile}', expected one of {VALID_PROFILES}"
+            )
 
 
 def calculate_discount(amount_cents: int, profile: str) -> int:
@@ -40,13 +44,13 @@ def calculate_discount(amount_cents: int, profile: str) -> int:
         - If profile == 'boursier': 20% discount (round to nearest integer cent)
         - If profile == 'standard': 0 cents discount (no discount)
         - If profile is not recognized: raise InvalidProfileError
-
-    Args:
-        amount_cents: Initial price in euro cents.
-        profile: Student profile type ('standard' or 'boursier').
-
-    Returns:
-        Discount amount in cents.
     """
-    # TODO [Student B - Cycle 1]: Implement discount calculation!
-    raise NotImplementedError("Student B: implement calculate_discount in Cycle 1!")
+    if amount_cents < 0:
+        raise ValueError("Amount cannot be negative")
+
+    if profile == "boursier":
+        return round(amount_cents * BOURSIER_DISCOUNT_RATE)
+    if profile == "standard":
+        return 0
+
+    raise InvalidProfileError(f"Unknown profile '{profile}'")
