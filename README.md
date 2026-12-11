@@ -5,6 +5,37 @@ In this lab, your team of 3 engineers will build and test a student digital wall
 
 ---
 
+## 👥 Team
+
+| Role | Name | Cycle work |
+|---|---|---|
+| Student A | **Gijendra Pugalenthi** | Cycle 1 tests (RED) · Cycle 3 `PaymentService` (GREEN) |
+| Student B | **Chibueze Nwajiuba** | Cycle 1 `Wallet` (GREEN) · Cycle 2 tests + fixtures (RED) |
+| Student C | **Adam Shabir** | Cycle 2 `WalletRepository` (GREEN) · Cycle 3 mocked service tests (RED) |
+
+## ✅ Results
+
+- **34 tests passing**
+- **100% branch coverage** (gate: ≥ 85%)
+
+| Module | Statements | Branches | Coverage |
+|---|---|---|---|
+| `wallet.py` | 20 | 10 | 100% |
+| `repository.py` | 29 | 10 | 100% |
+| `service.py` | 31 | 6 | 100% |
+| **Total** | **101** | **26** | **100%** |
+
+Reproduce:
+
+```bash
+uv sync --extra dev
+uv run pytest --cov=src --cov-branch --cov-report=term-missing
+```
+
+📄 Our step-by-step team plan is in [ROADMAP.md](ROADMAP.md).
+
+---
+
 ## 🚀 Quickstart: Local Environment Setup
 
 We use [`uv`](https://docs.astral.sh/uv/) for lightning-fast Python dependency management.
